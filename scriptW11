@@ -1,0 +1,16 @@
+# Script PowerShell pour mettre à jour vers Windows 11
+
+# 1. Crée un dossier temporaire
+$TempDir = "$env:TEMP\Win11Upgrade"
+New-Item -ItemType Directory -Force -Path $TempDir
+
+# 2. Télécharge l'Assistant d'installation de Windows 11
+$InstallerUrl = "https://go.microsoft.com/fwlink/?linkid=2171764" # Lien officiel Microsoft
+$InstallerPath = "$TempDir\Windows11InstallationAssistant.exe"
+
+Invoke-WebRequest -Uri $InstallerUrl -OutFile $InstallerPath
+
+# 3. Lance l'installation avec élévation de privilèges
+Start-Process -FilePath $InstallerPath -Verb RunAs
+
+Write-Host "L'Assistant d'installation de Windows 11 a été lancé. Suivez les instructions à l'écran." -ForegroundColor Green
